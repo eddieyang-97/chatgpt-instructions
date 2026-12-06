@@ -14,7 +14,7 @@ Use the latest approved files on `main`. Git history records what changed and wh
 ## Codex instructions
 
 - [Local global AGENTS.md](codex/global-agents.md) supplies defaults across repositories for local Codex sessions. Put the text in `AGENTS.md` in your Codex home directory, which defaults to `~/.codex` and can be set with `CODEX_HOME`. Codex gives a non-empty `AGENTS.override.md` in that directory precedence. [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-- The [Codex Cloud custom instructions file](codex/cloud-custom-instructions.md) applies to Codex Cloud chats on desktop and web. Its destination is Settings → Personalization → Custom instructions → Codex → Edit. The file is empty because the saved Cloud field is empty.
+- The [Codex Cloud custom instructions file](codex/cloud-custom-instructions.md) applies to Codex Cloud chats on desktop and web. Its destination is Settings → Personalization → Custom instructions → Codex → Edit.
 
 Repository-level `AGENTS.md` files carry project-specific guidance and have their own scope.
 
