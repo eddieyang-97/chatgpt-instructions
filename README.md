@@ -14,9 +14,13 @@ Use the latest approved files on `main`. Git history records what changed and wh
 ## Codex instructions
 
 - [Local global AGENTS.md](codex/global-agents.md) supplies defaults across repositories for local Codex sessions. Put the text in `AGENTS.md` in your Codex home directory, which defaults to `~/.codex` and can be set with `CODEX_HOME`. Codex gives a non-empty `AGENTS.override.md` in that directory precedence. [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-- The [Codex Cloud custom instructions file](codex/cloud-custom-instructions.md) applies to Codex Cloud chats on desktop and web. Its destination is Settings → Personalization → Custom instructions → Codex → Edit.
+- The [Codex Cloud custom instructions file](codex/cloud-custom-instructions.md) applies to Codex Cloud chats on desktop and web. The observed destination is Settings → Personalization → Custom instructions → Codex → Edit; verify the current UI and field limit before pasting. Do not assume local Codex instructions automatically carry over to Cloud.
 
-Repository-level `AGENTS.md` files carry project-specific guidance and have their own scope.
+Repository-level `AGENTS.md` files carry project-specific guidance. Codex discovers instructions at startup, starting with the global file, then walking from the project root to the current working directory. In each directory it prefers a nonempty `AGENTS.override.md`, then `AGENTS.md`, then configured fallback filenames. More specific instructions take precedence. The canonical files in this repository are templates, not automatically discovered instructions.
+
+The default combined project-document budget is 32 KiB (`project_doc_max_bytes` in Codex configuration), measured in bytes rather than characters. Check the current [instruction discovery documentation](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and configuration when changing this budget. Keep global guidance lean and leave room for repository-specific instructions.
+
+To verify installation, start a fresh Codex session in the intended repository and working directory and ask it to summarize the applicable global and repository instructions (for example, `codex --ask-for-approval never "Summarize the applicable AGENTS.md instructions."`). Compare the summary with the expected files, check overrides and `CODEX_HOME` if anything is missing, and repeat from relevant subdirectories. This is a discovery sanity check, not proof of behavioral compliance. For Cloud, verify the saved settings and run a fresh task to check the expected guidance.
 
 ## ChatGPT character limits
 
