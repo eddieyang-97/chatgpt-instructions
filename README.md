@@ -11,7 +11,14 @@ The project file complements the global file but repeats a few essential guardra
 
 Use the latest approved files on `main`. Git history records what changed and why. Pasting instructions does not automatically synchronize them with GitHub.
 
-## Character limits
+## Codex instructions
+
+- [Local global AGENTS.md](codex/global-agents.md) supplies defaults across repositories for local Codex sessions. Put the text in `AGENTS.md` in your Codex home directory, which defaults to `~/.codex` and can be set with `CODEX_HOME`. Codex gives a non-empty `AGENTS.override.md` in that directory precedence. [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- The [Codex Cloud custom instructions file](codex/cloud-custom-instructions.md) applies to Codex Cloud chats on desktop and web. Its destination is Settings → Personalization → Custom instructions → Codex → Edit. The file is empty because the saved Cloud field is empty.
+
+Repository-level `AGENTS.md` files carry project-specific guidance and have their own scope.
+
+## ChatGPT character limits
 
 Reference budgets as of December 6, 2026:
 
@@ -35,6 +42,6 @@ Further reading: [OpenAI prompt engineering](https://developers.openai.com/api/d
 
 ## Adapt with a private overlay
 
-Keep personal preferences, source names, links, and examples in a separate private document. To prepare your own version, take the latest approved baseline for the relevant settings field and apply the corresponding private instructions. Merge overlaps, preserve personal references, and count the full Markdown against the applicable limit above before pasting it into ChatGPT. Keep the overlay and any merged personal copy outside the public repository and its history.
+Keep personal preferences, source names, links, and examples in a separate private document. To prepare your own version, take the latest approved baseline for the relevant destination and apply the corresponding private instructions. Merge overlaps and preserve personal references. For settings fields, check the full Markdown against the destination's current character limit before pasting. For local Codex, check which global file Codex loads. Keep the overlay and any merged personal copy outside the public repository and its history.
 
 Distributed under the [MIT License](LICENSE).
